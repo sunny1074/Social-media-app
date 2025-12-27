@@ -1,0 +1,20 @@
+const mongoose = require("mongoose") 
+
+const postSchema = mongoose.Schema({
+    author : {
+        type : mongoose.Types.ObjectId,
+        ref : "user",
+        required : true
+    },
+    media : {
+        type : String,
+        required : true
+    },
+    caption : {
+        type : String,
+    }
+}, {timestemp : true})
+
+
+const postModel = mongoose.model("post", postSchema)
+module.exports = postModel

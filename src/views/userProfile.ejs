@@ -1,0 +1,50 @@
+<%- include("partial/header") %>
+
+<main>
+  <div class="container">
+
+     <% if(success && success.length > 0 ){ %>
+             <div id="toast">
+                <%= success  %>
+               </div>
+        <% } %>
+    <div class="user-profile">
+      <img src="<%= user.avatar %>" alt="" />
+      <h1><%= user.username %></h1>
+      <a href="/user/logout">logout</a>
+    </div>
+    <div id="posts">Posts</div>
+    <div class="user-posts">
+      <% for (const post of userPosts) { %>
+      <div class="post">
+        <div class="top">
+          <div class="profile">
+            <img src="<%= post.author.avatar %>" alt="" />
+            <h2><%= post.author.username %></h2>
+          </div>
+          <div class="btn">
+            <a href="/post/delete/<%= post._id %>"><i class="ri-close-large-fill"></i></a>
+            <a href="/post/update/<%= post._id %>"><i class="ri-edit-2-line"></i></a>
+          </div>
+        </div>
+        <div class="bottom">
+          <img src="<%= post.media %>" alt="media" />
+          <div class="post-tool">
+            <div class="tool">
+              <i class="ri-heart-line"></i>
+              <i class="ri-chat-3-line"></i>
+              <i class="ri-send-plane-fill"></i>
+            </div>
+            <i class="ri-bookmark-line"></i>
+          </div>
+          <p><%= post.caption %></p>
+        </div>
+      </div>
+      <% } %>
+    </div>
+
+    <%- include("partial/tools.ejs", {user}) %>
+  </div>
+</main>
+
+<%- include("partial/footer") %>
